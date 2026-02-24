@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nivetha Sri · working contact form</title>
+    <!-- Font Awesome 6 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, sans-serif;
+      }
+
+      /* ===== NEON BLUE BACKGROUND ===== */
+      body {
+        background: #0a0f1a;
+        background-image: radial-gradient(
+            circle at 20% 30%,
+            rgba(0, 180, 255, 0.12) 0%,
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at 90% 70%,
+            rgba(70, 130, 255, 0.18) 0%,
+            transparent 40%
+          );
+        color: #e0f0ff;
+        line-height: 1.5;
+        scroll-behavior: smooth;
+        min-height: 100vh;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: -15%;
+        left: -5%;
+        width: 70vw;
+        height: 70vw;
+        background: radial-gradient(circle, #0066ff20 0%, transparent 65%);
+        border-radius: 50%;
+        z-index: -2;
+        pointer-events: none;
+        filter: blur(70px);
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        bottom: -10%;
+        right: -5%;
+        width: 60vw;
+        height: 60vw;
+        background: radial-gradient(circle, #0099ff25 0%, transparent 70%);
+        border-radius: 50%;
+        z-index: -2;
+        pointer-events: none;
+        filter: blur(80px);
+      }
+
+      /* navbar */
+      .navbar {
+        background: rgba(2, 10, 22, 0.75);
+        backdrop-filter: blur(18px) saturate(180%);
+        -webkit-backdrop-filter: blur(18px) saturate(180%);
+        box-shadow: 0 10px 30px rgba(0, 150, 255, 0.25), 0 0 0 1px #00a6ff70;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        padding: 0.9rem 2rem;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.8rem 2.8rem;
+        border-bottom: 2px solid #00aaff60;
+      }
+
+      .navbar a {
+        text-decoration: none;
+        font-weight: 550;
+        color: #d6eeff;
+        font-size: 1.2rem;
+        padding: 0.4rem 1.2rem;
+        border-radius: 60px;
+        transition: 0.25s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 40, 70, 0.3);
+        border: 1px solid transparent;
+      }
+
+      .navbar a i {
+        color: #3baeff;
+        font-size: 1.2rem;
+        text-shadow: 0 0 10px #3baeff;
+      }
+
+      .navbar a:hover {
+        background: #0a2540;
+        border-color: #4ab5ff;
+        color: white;
+        box-shadow: 0 0 30px #3baeff, 0 8px 20px #00000080;
+      }
+      .navbar a:hover i {
+        color: #a0dbff;
+        text-shadow: 0 0 20px #a0dbff;
+      }
+
+      .section {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 3.5rem 2rem;
+      }
+
+      .section-title {
+        font-size: 2.6rem;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+        margin-bottom: 2.5rem;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border-left: 8px solid #2aa9ff;
+        padding-left: 1.5rem;
+        background: linear-gradient(135deg, #a6dcff, #6eb5ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 0 18px #0088ffb0;
+      }
+      .section-title i {
+        background: #0a1d30;
+        padding: 14px;
+        border-radius: 50%;
+        color: #2aa9ff;
+        font-size: 1.8rem;
+        -webkit-text-fill-color: #2aa9ff;
+        box-shadow: 0 0 30px #0080ff, 0 8px 0 #071a28;
+        border: 1px solid #3ea6ff;
+      }
+
+      /* HOME with photo left + heading pointing */
+      .home-photo-section {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2.5rem;
+        margin-bottom: 2rem;
+        background: rgba(4, 18, 34, 0.6);
+        backdrop-filter: blur(12px);
+        border-radius: 4rem;
+        padding: 2rem 2.5rem;
+        border: 2px solid #2aa9ff70;
+        box-shadow: 0 0 50px #0080ff50;
+      }
+
+      .photo-circle {
+        flex-shrink: 0;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #1e3b5a, #0a1f33);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 4px solid #2aa9ff;
+        box-shadow: 0 0 45px #0080ff, 0 10px 0 #071a28;
+        overflow: hidden;
+      }
+
+      .photo-circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .home-text {
+        flex: 1;
+        position: relative;
+      }
+
+      .pointer-heading {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 1rem;
+        background: #0a2540b0;
+        padding: 0.8rem 2rem 0.8rem 1.5rem;
+        border-radius: 60px;
+        border: 1px solid #3ea6ff;
+        box-shadow: 0 0 30px #0080ff60;
+        width: fit-content;
+      }
+
+      .pointer-heading i {
+        font-size: 2.2rem;
+        color: #2aa9ff;
+        transform: rotate(-15deg);
+        filter: drop-shadow(0 0 10px cyan);
+      }
+
+      .pointer-heading h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #b3e0ff, #ffffff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: 1px;
+      }
+
+      .home-description {
+        background: rgba(6, 20, 35, 0.8);
+        backdrop-filter: blur(8px);
+        border-radius: 2rem;
+        padding: 1.5rem 2rem;
+        border: 1px solid #3ea6ff;
+        font-size: 1.15rem;
+        color: #deecff;
+        margin-top: 1rem;
+      }
+      .home-description strong {
+        color: #5cb3ff;
+        text-shadow: 0 0 8px #0080ff;
+      }
+
+      /* internship, skills, project cards */
+      .intern-grid,
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 1rem;
+      }
+
+      .card,
+      .project-card {
+        background: rgba(6, 18, 34, 0.7);
+        backdrop-filter: blur(10px);
+        padding: 2rem 1.8rem;
+        border-radius: 2.5rem;
+        box-shadow: 0 20px 40px -15px #000000, 0 0 0 1px #2aa9ff40,
+          0 0 30px #0080ff30;
+        transition: all 0.3s ease;
+        border: 1px solid #2aa9ff50;
+      }
+      .card:hover,
+      .project-card:hover {
+        transform: translateY(-10px) scale(1.01);
+        border-color: #5cb3ff;
+        box-shadow: 0 0 55px #0080ff, 0 25px 40px -8px black;
+        background: rgba(8, 24, 45, 0.9);
+      }
+
+      .card h3,
+      .project-card h3 {
+        font-size: 1.7rem;
+        font-weight: 700;
+        margin-bottom: 0.7rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #ecf5ff;
+      }
+      .card h3 i,
+      .project-card h3 i {
+        color: #2aa9ff;
+        font-size: 1.8rem;
+        filter: drop-shadow(0 0 10px #3baeff);
+      }
+      .card .meta {
+        color: #b8dcff;
+        font-weight: 600;
+        margin: 1rem 0 0.5rem;
+        background: #0e263c;
+        display: inline-block;
+        padding: 0.2rem 1.2rem;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        border: 1px solid #4ab5ff;
+        box-shadow: 0 0 15px #0080ff;
+      }
+
+      /* skills glowing */
+      .skills-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+      .skill-category {
+        background: rgba(4, 16, 30, 0.7);
+        backdrop-filter: blur(8px);
+        border-radius: 2.5rem;
+        padding: 2rem;
+        border: 2px solid #2aa9ff40;
+        transition: box-shadow 0.3s;
+      }
+      .skill-category:hover {
+        box-shadow: 0 0 55px #0080ff;
+      }
+      .skill-category h3 {
+        color: #d0e8ff;
+        font-size: 1.8rem;
+        display: flex;
+        gap: 10px;
+        border-bottom: 2px dashed #3ea6ff;
+        padding-bottom: 0.6rem;
+        margin-bottom: 1.5rem;
+      }
+      .skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+      .skill-tag {
+        background: #0e2238;
+        padding: 0.6rem 1.4rem;
+        border-radius: 50px;
+        font-weight: 500;
+        color: #e0f0ff;
+        font-size: 0.98rem;
+        transition: 0.2s;
+        border: 1px solid #3ea6ff;
+        box-shadow: 0 0 12px #0080ff70;
+      }
+      .skill-tag:hover {
+        background: #123a5a;
+        color: #ffffff;
+        border-color: #b0e0ff;
+        box-shadow: 0 0 40px #0080ff, 0 8px 15px #000;
+        transform: scale(1.03);
+        text-shadow: 0 0 5px black;
+      }
+      .behave-list li {
+        margin-bottom: 0.9rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        color: #e0f0ff;
+      }
+      .behave-list i {
+        color: #2aa9ff;
+        background: #102b40;
+        border-radius: 50%;
+        padding: 0.4rem;
+        width: 2rem;
+        text-align: center;
+        box-shadow: 0 0 20px #0080ff, 0 5px 0 #0a1a2a;
+      }
+
+      /* ===== CONTACT CARD WITH WORKING FORM ===== */
+      .contact-card {
+        background: rgba(4, 16, 32, 0.8);
+        backdrop-filter: blur(16px);
+        border-radius: 3rem;
+        padding: 2.5rem;
+        border: 2px solid #2aa9ff;
+        box-shadow: 0 0 80px #0080ff, 0 40px 50px -15px black;
+      }
+
+      .contact-left h2 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        background: linear-gradient(145deg, #b3e0ff, #6eb5ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.8rem;
+        text-shadow: 0 0 20px #0080ff;
+      }
+
+      .contact-info-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.2rem 2rem;
+        margin: 1rem 0;
+      }
+      .contact-info-line a {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #d1e6ff;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.2s;
+        background: #0a1f32;
+        padding: 0.5rem 1.5rem 0.5rem 1rem;
+        border-radius: 40px;
+        border: 1px solid #3ea6ff;
+      }
+      .contact-info-line a i {
+        background: #102f48;
+        padding: 8px;
+        border-radius: 50%;
+        color: #2aa9ff;
+        box-shadow: 0 0 15px #0080ff;
+      }
+      .contact-info-line a:hover {
+        background: #123a5a;
+        color: white;
+        border-color: #80c4ff;
+      }
+
+      hr {
+        border: 1px dashed #2aa9ff80;
+        margin: 1.2rem 0;
+      }
+
+      /* WORKING CONTACT FORM */
+      .contact-form {
+        margin-top: 2rem;
+        background: #0a1a2a80;
+        padding: 2rem;
+        border-radius: 2.5rem;
+        border: 1px solid #3ea6ff;
+      }
+      .form-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1.8rem;
+        color: #b0dcff;
+      }
+      .form-title i {
+        color: #2aa9ff;
+        font-size: 2rem;
+      }
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #a0c8ff;
+        font-weight: 500;
+        margin-left: 0.5rem;
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 1rem 1.5rem;
+        border: none;
+        border-radius: 60px;
+        background: #0e263c;
+        border: 2px solid #2aa9ff;
+        color: white;
+        font-size: 1rem;
+        box-shadow: 0 0 20px #0080ff80;
+        transition: 0.2s;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #80c4ff;
+        box-shadow: 0 0 30px #0080ff;
+      }
+      .form-group textarea {
+        border-radius: 30px;
+        resize: vertical;
+        min-height: 120px;
+      }
+      .send-form-btn {
+        background: #0a2540;
+        border: 2px solid #2aa9ff;
+        color: white;
+        padding: 1rem 2.5rem;
+        border-radius: 60px;
+        font-weight: 600;
+        font-size: 1.2rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 0 30px #0080ff80;
+        width: 100%;
+        justify-content: center;
+        margin-top: 0.5rem;
+      }
+      .send-form-btn:hover {
+        background: #123a5a;
+        border-color: #80c4ff;
+        box-shadow: 0 0 50px #0080ff;
+        transform: scale(1.02);
+      }
+      .send-form-btn i {
+        font-size: 1.2rem;
+      }
+      .success-message {
+        color: #4ade80;
+        font-size: 1rem;
+        margin-top: 1rem;
+        display: none;
+        align-items: center;
+        gap: 8px;
+        padding: 0.8rem 1.5rem;
+        background: #0a2a1a80;
+        border-radius: 60px;
+        border: 1px solid #4ade80;
+      }
+      .success-message.show {
+        display: flex;
+      }
+
+      /* avatar ask */
+      .ask-avatar-section {
+        background: rgba(4, 18, 34, 0.7);
+        backdrop-filter: blur(16px);
+        border-radius: 3rem;
+        padding: 2rem 2.5rem;
+        margin: 2rem 0 0;
+        box-shadow: 0 0 45px #0080ff60, 0 20px 40px -10px black,
+          inset 0 0 0 1px #3ea6ff70;
+        border: 1px solid #3ea6ff70;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+      .avatar-girl {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 220px;
+      }
+      .girl-illu {
+        font-size: 7rem;
+        filter: drop-shadow(0 0 25px #2aa9ff) drop-shadow(8px 12px 0 #071a28);
+        transition: 0.3s;
+      }
+      .bubble-talk {
+        background: #0b1f32;
+        border-radius: 40px 40px 40px 10px;
+        padding: 1rem 1.8rem;
+        font-weight: 600;
+        font-size: 1.2rem;
+        color: #e2f0ff;
+        box-shadow: 0 15px 0 #08212e, 0 0 35px #2aa9ff;
+        border: 1px solid #4ab5ff;
+        margin-top: -0.5rem;
+      }
+      .ask-prompt p {
+        font-size: 1.5rem;
+        background: #0a1c30cc;
+        padding: 0.8rem 1.8rem;
+        border-radius: 60px;
+        border: 1px solid #3ea6ff;
+      }
+      #askInput {
+        padding: 1rem 1.5rem;
+        border-radius: 60px;
+        background: #0a1a2a;
+        border: 2px solid #3ea6ff;
+        color: white;
+        min-width: 250px;
+      }
+      .ask-btn {
+        background: #0a2540;
+        border: 2px solid #2aa9ff;
+        color: white;
+        padding: 1rem 2.2rem;
+        border-radius: 60px;
+        cursor: pointer;
+      }
+
+      footer {
+        text-align: center;
+        padding: 2rem;
+        color: #a0c0e0;
+        border-top: 2px solid #2aa9ff50;
+        background: #05121e;
+      }
+
+      @media (max-width: 700px) {
+        .home-photo-section {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+        .pointer-heading {
+          justify-content: center;
+        }
+        .skills-wrapper {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="#home"><i class="fas fa-home"></i> HOME</a>
+      <a href="#skills"><i class="fas fa-code"></i> SKILLS</a>
+      <a href="#project"><i class="fas fa-project-diagram"></i> PROJECT</a>
+      <a href="#internship"><i class="fas fa-briefcase"></i> INTERNSHIP</a>
+      <a href="#contact"><i class="fas fa-address-card"></i> CONTACT</a>
+    </nav>
+
+    <!-- HOME with photo -->
+    <section id="home" class="section" style="padding-bottom: 1rem">
+      <div class="home-photo-section">
+        <div class="photo-circle">
+          <img src="image.png" alt="Nivetha Sri profile" />
+        </div>
+        <div class="home-text">
+          <div class="pointer-heading">
+            <i class="fas fa-arrow-left"></i>
+            <h2>FULL STACK DEVELOPER</h2>
+          </div>
+          <div class="home-description">
+            <strong>Nivetha Sri R A</strong> — Motivated Computer Science
+            Engineering graduate seeking an entry-level
+            <strong>Software Developer / Full Stack Developer</strong> role to
+            apply skills in programming, web development, and machine learning.
+            Interested in working on real-world projects using
+            <strong>HTML, CSS, JavaScript, Java, and ML frameworks</strong>
+            while continuously learning and growing professionally.
+          </div>
+        </div>
+      </div>
+
+      <!-- Avatar ask section -->
+      <div class="ask-avatar-section">
+        <div class="avatar-girl">
+          <span class="girl-illu">👩‍💻🖥️</span>
+          <div class="bubble-talk">
+            <i class="fas fa-comment-dots"></i> What do you want to know about
+            me?
+          </div>
+        </div>
+        <div class="ask-prompt">
+          <p><i class="fas fa-lightbulb" style="color: #2aa9ff"></i> Ask me</p>
+          <div
+            class="ask-input-group"
+            style="display: flex; gap: 12px; flex-wrap: wrap"
+          >
+            <input
+              type="text"
+              id="askInput"
+              placeholder="e.g., skills, project..."
+              value=""
+            />
+            <button class="ask-btn" id="askBtn">
+              <i class="fas fa-paper-plane"></i> GO
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERNSHIP -->
+    <section id="internship" class="section">
+      <h2 class="section-title">
+        <i class="fas fa-briefcase"></i> Internships
+      </h2>
+      <div class="intern-grid">
+        <div class="card">
+          <h3><i class="fas fa-laptop-code"></i> Web Developer — Codsoft</h3>
+          <div class="meta">Feb 15, 2025 – Mar 15, 2025</div>
+          <p>
+            Built responsive web apps using HTML, CSS, JavaScript. Improved
+            performance through optimized code and DB queries.
+          </p>
+          <span
+            style="
+              background: #0e263c;
+              border: 1px solid #3ea6ff;
+              padding: 0.3rem 1rem;
+              border-radius: 60px;
+            "
+            >✔ certificate</span
+          >
+        </div>
+        <div class="card">
+          <h3>
+            <i class="fas fa-layer-group"></i> Full Stack — Emglitz Technologies
+          </h3>
+          <div class="meta">June 23, 2025 – July 27, 2025</div>
+          <p>
+            React.js, Node.js, Express, MongoDB. CRUD, RESTful APIs, full stack
+            development.
+          </p>
+          <span
+            style="
+              background: #0e263c;
+              border: 1px solid #3ea6ff;
+              padding: 0.3rem 1rem;
+              border-radius: 60px;
+            "
+            >MERN</span
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <h2 class="section-title"><i class="fas fa-cogs"></i> Skills</h2>
+      <div class="skills-wrapper">
+        <div class="skill-category">
+          <h3><i class="fas fa-microchip"></i> Technical</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">C</span><span class="skill-tag">C++</span
+            ><span class="skill-tag">Java</span
+            ><span class="skill-tag">Python (Basic)</span
+            ><span class="skill-tag">HTML</span
+            ><span class="skill-tag">CSS</span
+            ><span class="skill-tag">JavaScript</span
+            ><span class="skill-tag">MySQL</span
+            ><span class="skill-tag">ML Basics</span
+            ><span class="skill-tag">Netlify</span
+            ><span class="skill-tag">GitHub</span
+            ><span class="skill-tag">VS Code</span
+            ><span class="skill-tag">Excel</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3><i class="fas fa-heart"></i> Behavioral</h3>
+          <ul class="behave-list">
+            <li><i class="fas fa-lightbulb"></i> Problem Solving</li>
+            <li><i class="fas fa-comments"></i> Communication</li>
+            <li><i class="fas fa-crown"></i> Leadership</li>
+            <li><i class="fas fa-users"></i> Team Collaboration</li>
+            <li><i class="fas fa-tasks"></i> Team Work Management</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="project" class="section">
+      <h2 class="section-title"><i class="fas fa-flask"></i> Projects</h2>
+      <div class="project-grid">
+        <div class="project-card">
+          <h3><i class="fas fa-robot"></i> Deep Fake Voice Detection</h3>
+          <div class="tech" style="color: #2aa9ff">ML · CNN · Flask</div>
+          <p>
+            CNN-based deepfake voice detection using Mel-spectrogram (Librosa,
+            TF, Keras). Real-time Flask app with confidence scores.
+          </p>
+        </div>
+        <div class="project-card">
+          <h3><i class="fas fa-shield-alt"></i> Smart Insurance Claim</h3>
+          <div class="tech" style="color: #2aa9ff">Blockchain · ML fraud</div>
+          <p>
+            Blockchain + smart contracts. ML detects suspicious claim patterns.
+            Improved fraud prevention & validation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT with WORKING FORM that actually sends email -->
+    <section id="contact" class="section">
+      <h2 class="section-title">
+        <i class="fas fa-envelope-open-text"></i> Contact
+      </h2>
+      <div class="contact-card">
+        <div class="contact-left">
+          <h2>Nivetha Sri R A</h2>
+          <div class="contact-info-line">
+            <a href="mailto:nivethasriashok176@gmail.com">
+              <i class="fas fa-envelope"></i> nivethasriashok176@gmail.com
+            </a>
+            <a
+              href="https://www.linkedin.com/in/nivethasrira"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fab fa-linkedin"></i> linkedin.com/in/nivethasrira
+            </a>
+            <a
+              href="https://github.com/Nivethasri25"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fab fa-github"></i> github.com/Nivethasri25
+            </a>
+          </div>
+          <hr />
+          <p>
+            <i class="fas fa-map-pin"></i> ready for entry-level · full stack /
+            ML
+          </p>
+
+          <!-- WORKING CONTACT FORM -->
+          <div class="contact-form">
+            <div class="form-title">
+              <i class="fas fa-paper-plane"></i> Send me a message
+            </div>
+
+            <form id="contactForm" onsubmit="return sendContactForm(event)">
+              <div class="form-group">
+                <label
+                  ><i class="fas fa-user" style="margin-right: 5px"></i> Your
+                  Name *</label
+                >
+                <input
+                  type="text"
+                  id="senderName"
+                  placeholder="Enter your name"
+                  value="Portfolio Visitor"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label
+                  ><i class="fas fa-envelope" style="margin-right: 5px"></i>
+                  Your Email *</label
+                >
+                <input
+                  type="email"
+                  id="senderEmail"
+                  placeholder="Enter your email"
+                  value="visitor@example.com"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label
+                  ><i class="fas fa-comment" style="margin-right: 5px"></i>
+                  Message *</label
+                >
+                <textarea
+                  id="senderMessage"
+                  placeholder="Type your message here..."
+                  required
+                >
+Hi Nivetha, I visited your resume and would like to connect!</textarea
+                >
+              </div>
+
+              <button type="submit" class="send-form-btn" id="sendFormBtn">
+                <i class="fas fa-envelope"></i> Send Message Now
+              </button>
+            </form>
+
+            <div id="formSuccessMessage" class="success-message">
+              <i class="fas fa-check-circle"></i> ✓ Email client opened! Please
+              click send in your mail app.
+            </div>
+
+            <div
+              style="
+                margin-top: 1rem;
+                font-size: 0.9rem;
+                color: #90b8d0;
+                text-align: center;
+              "
+            >
+              <i class="fas fa-info-circle"></i> This will open your default
+              email app with the message pre-filled.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span
+        >📧 WORKING CONTACT FORM · name · email · message · neon blue 💙</span
+      >
+    </footer>
+
+    <script>
+      // Ask feature
+      const askBtn = document.getElementById("askBtn");
+      const askInput = document.getElementById("askInput");
+
+      function scrollToSection(keyword) {
+        if (!keyword) return;
+        const kw = keyword.trim().toLowerCase();
+        let sectionId = "";
+        if (kw.includes("home")) sectionId = "home";
+        else if (kw.includes("skill")) sectionId = "skills";
+        else if (kw.includes("project")) sectionId = "project";
+        else if (kw.includes("intern")) sectionId = "internship";
+        else if (kw.includes("contact")) sectionId = "contact";
+        if (sectionId) {
+          document
+            .getElementById(sectionId)
+            .scrollIntoView({ behavior: "smooth" });
+        } else {
+          alert("try: home, skills, project, internship, contact");
+        }
+      }
+
+      askBtn.addEventListener("click", () => scrollToSection(askInput.value));
+      askInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          scrollToSection(askInput.value);
+        }
+      });
+
+      // WORKING CONTACT FORM - FIXED to actually send email
+      function sendContactForm(event) {
+        // Prevent form from submitting normally
+        if (event) {
+          event.preventDefault();
+        }
+
+        // Get form values
+        const name = document.getElementById("senderName").value.trim();
+        const email = document.getElementById("senderEmail").value.trim();
+        const message = document.getElementById("senderMessage").value.trim();
+
+        // Validate
+        if (!name || !email || !message) {
+          alert("Please fill in all fields");
+          return false;
+        }
+
+        // Email details
+        const recipient = "nivethasriashok176@gmail.com";
+        const subject = `Message from ${name} via portfolio`;
+
+        // Format the email body nicely
+        const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+
+        // Create mailto link with proper encoding
+        const mailtoLink = `mailto:${recipient}?subject=${encodeURIComponent(
+          subject
+        )}&body=${encodeURIComponent(body)}`;
+
+        // Open the mail client
+        window.location.href = mailtoLink;
+
+        // Show success message
+        const successMsg = document.getElementById("formSuccessMessage");
+        successMsg.classList.add("show");
+
+        // Hide after 5 seconds
+        setTimeout(() => {
+          successMsg.classList.remove("show");
+        }, 5000);
+
+        return false;
+      }
+
+      // Add submit event to form
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", sendContactForm);
+    </script>
+  </body>
+</html>
